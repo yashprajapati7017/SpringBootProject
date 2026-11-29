@@ -7,6 +7,8 @@ import lombok.Setter;
 
 import javax.xml.crypto.Data;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -25,6 +27,7 @@ public class PostEntity {
     private CategoryEntity category;
     @ManyToOne
     private UserEntity user;
-
+    @OneToMany(mappedBy = "post",cascade = CascadeType.ALL)
+    private Set<CommentEntity> comment=new HashSet<>();
 
 }

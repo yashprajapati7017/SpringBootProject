@@ -3,6 +3,7 @@ package com.springsecurity.blogappapis.ServiceImple;
 import com.springsecurity.blogappapis.Dto.PostRequestDto;
 import com.springsecurity.blogappapis.Dto.PostResponceDto;
 import com.springsecurity.blogappapis.Entity.CategoryEntity;
+import com.springsecurity.blogappapis.Entity.CommentEntity;
 import com.springsecurity.blogappapis.Entity.PostEntity;
 import com.springsecurity.blogappapis.Entity.UserEntity;
 import com.springsecurity.blogappapis.ExceptionHandling.ResourcenNotFound;
@@ -17,10 +18,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.antlr.v4.runtime.tree.xpath.XPath.findAll;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -30,14 +32,17 @@ public class PostServiceImpl implements PostService {
     private UserRepo userRepo;
     private UserServiceImpl userService;
     private CategoryServiceImpl categoryService;
+    private CommentServiceImpl  commentService;
 
     public PostServiceImpl(PostRepo postRepo, CategoryRepo categoryRepo, UserRepo userRepo,
-                           UserServiceImpl userService, CategoryServiceImpl categoryService) {
+                           UserServiceImpl userService, CategoryServiceImpl categoryService,
+                           CommentServiceImpl  commentService) {
         this.postRepo = postRepo;
         this.categoryRepo = categoryRepo;
         this.userRepo = userRepo;
         this.userService = userService;
         this.categoryService = categoryService;
+        this.commentService = commentService;
     }
 
     @Override
@@ -181,6 +186,11 @@ public class PostServiceImpl implements PostService {
         postResponceDto.setPostImage(postEntity.getImageName());
         postResponceDto.setUser(userService.changeToResponceDto(postEntity.getUser()));
         postResponceDto.setCategory(categoryService.changeToRespoce(postEntity.getCategory()));
+        Set<CommentEntity> comments=postEntity.getComment();
+        postResponceDto.setComments(
+                comments.stream().map(comment->commentService.changeToResponce(comment))
+                        .collect(Collectors.toSet())
+        );
         return postResponceDto;
     }
 }

@@ -8,7 +8,6 @@ import com.springsecurity.blogappapis.ServiceImple.PostServiceImpl;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StreamUtils;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +34,7 @@ public class PostController {
         this.imageUpload = imageUpload;
     }
 
-    @PostMapping("/{userId}/{categoryId}")
+    @PostMapping("/create/{userId}/{categoryId}")
     public ResponseEntity<PostResponceDto> Create(@RequestBody PostRequestDto postRequestDto,
                                                   @PathVariable("userId") int userId,
                                                   @PathVariable("categoryId") int categoryId) {
@@ -55,7 +54,7 @@ public class PostController {
 
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<Map<String,String>> DeletePost(@PathVariable int id){
 
         postService.DeletePost(id);
@@ -65,7 +64,7 @@ public class PostController {
         return ResponseEntity.status(HttpStatus.OK).body(map);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<PostResponceDto> getById(@PathVariable int id){
         PostResponceDto postResponceDto=postService.GetById(id);
         return ResponseEntity.status(HttpStatus.FOUND).body(postResponceDto);

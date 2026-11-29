@@ -28,4 +28,5 @@ public class UserEntity {
     private String about;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<PostEntity> post=new ArrayList<>();
+
 }
