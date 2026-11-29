@@ -17,4 +17,5 @@ public interface PostService {
     List<PostResponceDto> getPostByCategoryId(int categoryId);
     List<PostResponceDto> getPostByUserId(int userId);
 
+    List<PostResponceDto> getPostTitle(String title);
 }

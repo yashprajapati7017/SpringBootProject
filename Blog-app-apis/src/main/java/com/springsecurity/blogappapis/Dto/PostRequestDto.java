@@ -10,4 +10,5 @@ import lombok.Setter;
 public class PostRequestDto {
     private String PostTitle;
     private String PostContent;
+    private String PostImage;
 }

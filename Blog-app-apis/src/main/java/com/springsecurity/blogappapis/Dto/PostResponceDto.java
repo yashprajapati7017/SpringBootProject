@@ -19,4 +19,5 @@ public class PostResponceDto {
     private Date PostDate;
     private UserResponceDto user;
     private CategoryResponceDto category;
+    private String postImage;
 }

@@ -13,5 +13,5 @@ public interface PostRepo extends JpaRepository<PostEntity,Integer> {
 
     List<PostEntity>findByCategory(CategoryEntity category);
     List<PostEntity>findByUser(UserEntity  user);
-
+    List<PostEntity>findByPostTitleContaining(String title);
 }

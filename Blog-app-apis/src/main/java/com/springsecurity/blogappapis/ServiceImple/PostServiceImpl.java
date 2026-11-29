@@ -13,6 +13,7 @@ import com.springsecurity.blogappapis.Service.PostService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -58,6 +59,7 @@ public class PostServiceImpl implements PostService {
 
         postEntity.setPostTitle(postRequestDto.getPostTitle());
         postEntity.setPostContent(postRequestDto.getPostContent());
+        postEntity.setImageName(postRequestDto.getPostImage());
         postRepo.save(postEntity);
 
         return changetoResponceDto(postEntity);
@@ -97,7 +99,7 @@ public class PostServiceImpl implements PostService {
 
 
 
-        Pageable pageable = PageRequest.of(num, size);
+        Pageable pageable = PageRequest.of(num, size, Sort.by("postId"));
         Page<PostEntity> postEntities = postRepo.findAll(pageable);
         List<PostEntity> postEntitiesList = postEntities.getContent();
         List<PostResponceDto> postResponceDto = postEntitiesList.stream()
@@ -141,8 +143,15 @@ public class PostServiceImpl implements PostService {
     }
 
 
+    @Override
+    public List<PostResponceDto> getPostTitle(String title) {
 
-    private PostEntity changetoEntity(PostRequestDto postRequestDto,int userId, int CategoryId) {
+        List<PostEntity> postEntity= postRepo.findByPostTitleContaining(title);
+        List<PostResponceDto> postResponceDtoLisr= postEntity.stream().map(post->changetoResponceDto(post)).collect(Collectors.toList());
+        return postResponceDtoLisr;
+    }
+
+    private PostEntity changetoEntity(PostRequestDto postRequestDto, int userId, int CategoryId) {
 
         UserEntity userEntity=userRepo.findById(userId).orElseThrow(
                 ()->new ResourcenNotFound("user",userId));
@@ -169,10 +178,9 @@ public class PostServiceImpl implements PostService {
         postResponceDto.setPostTitle(postEntity.getPostTitle());
         postResponceDto.setPostId(postEntity.getPostId());
         postResponceDto.setPostDate(postEntity.getDate());
+        postResponceDto.setPostImage(postEntity.getImageName());
         postResponceDto.setUser(userService.changeToResponceDto(postEntity.getUser()));
         postResponceDto.setCategory(categoryService.changeToRespoce(postEntity.getCategory()));
         return postResponceDto;
     }
-
-
 }
