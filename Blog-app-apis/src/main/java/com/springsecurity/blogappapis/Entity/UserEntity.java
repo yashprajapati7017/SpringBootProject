@@ -28,5 +28,12 @@ public class UserEntity {
     private String about;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<PostEntity> post=new ArrayList<>();
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(
+            name = "user_role",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private List<RoleEntity> role = new ArrayList<>();
 
 }

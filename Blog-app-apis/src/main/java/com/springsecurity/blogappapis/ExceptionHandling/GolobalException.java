@@ -2,6 +2,7 @@ package com.springsecurity.blogappapis.ExceptionHandling;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,7 +33,13 @@ public class GolobalException {
         });
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(map);
-
     }
 
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<Map<String,String>> resourceNameNotFound(UsernameNotFoundException EX){
+        String message= EX.getMessage();
+        Map<String,String> map = new HashMap<>();
+        map.put("message",message);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(map);
+    }
 }
